@@ -11,7 +11,7 @@ import com.myhaki.myhaki.R
 val PoppinsFont = FontFamily(
     Font(R.font.poppinsregular, FontWeight.Normal),
     Font(R.font.poppinsbold, FontWeight.Bold),
-    Font(R.font.poppinsextraBold, FontWeight.ExtraBold)
+    Font(R.font.poppinsextrabold, FontWeight.ExtraBold)
 )
 val MyHakiTypography = Typography(
     bodyLarge = TextStyle(
