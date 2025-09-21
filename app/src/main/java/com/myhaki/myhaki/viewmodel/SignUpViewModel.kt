@@ -24,7 +24,6 @@ open class SignUpViewModel : ViewModel() {
             val result = repo.registerLawyer(request)
 
             if (result.isSuccess) {
-                val loginResponse = result.getOrNull() as RegisterLawyerResponse
                 signUpSuccess.value = "Registration successful!"
             } else {
                 errorMessage.value = result.exceptionOrNull()?.message ?: "Registration failed"

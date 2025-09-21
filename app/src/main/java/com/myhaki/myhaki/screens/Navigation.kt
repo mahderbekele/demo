@@ -21,7 +21,6 @@ import com.myhaki.myhaki.viewmodel.SignUpViewModel
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
-    val context = LocalContext.current
 
     val signUpViewModel: SignUpViewModel = viewModel()
     val signInViewModel: SignInViewModel = viewModel()

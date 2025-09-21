@@ -9,6 +9,7 @@ import com.myhaki.myhaki.model.LoginResponse
 import com.myhaki.myhaki.repository.AuthRepository
 import kotlinx.coroutines.launch
 import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKey
 
 open class SignInViewModel : ViewModel() {
     var isLoading = mutableStateOf(false)
@@ -39,10 +40,14 @@ open class SignInViewModel : ViewModel() {
     }
 
     private fun saveToken(context: Context, token: String) {
+        val masterKey = MasterKey.Builder(context.applicationContext)
+            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+            .build()
+
         val prefs = EncryptedSharedPreferences.create(
-            "secure_prefs",
-            "alias",
             context.applicationContext,
+            "secure_prefs",
+            masterKey,
             EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
             EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
         )

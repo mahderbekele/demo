@@ -27,7 +27,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.myhaki.myhaki.R
 import com.myhaki.myhaki.ui.theme.MyHakiRed
 import com.myhaki.myhaki.ui.theme.MyHakiCream
 import com.myhaki.myhaki.ui.theme.MyHakiTypography

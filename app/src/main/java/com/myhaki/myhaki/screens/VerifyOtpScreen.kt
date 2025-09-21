@@ -14,7 +14,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myhaki.myhaki.R
-import com.myhaki.myhaki.model.VerifyOtpRequest
 import com.myhaki.myhaki.ui.theme.MyHakiCream
 import com.myhaki.myhaki.viewmodel.ForgotPasswordViewModel
 
