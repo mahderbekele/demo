@@ -10,6 +10,7 @@ import com.myhaki.myhaki.repository.AuthRepository
 import kotlinx.coroutines.launch
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import androidx.core.content.edit
 
 open class SignInViewModel : ViewModel() {
     var isLoading = mutableStateOf(false)
@@ -51,6 +52,6 @@ open class SignInViewModel : ViewModel() {
             EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
             EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
         )
-        prefs.edit().putString("auth_token", token).apply()
+        prefs.edit { putString("auth_token", token) }
     }
 }

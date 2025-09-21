@@ -4,7 +4,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myhaki.myhaki.model.RegisterLawyerRequest
-import com.myhaki.myhaki.model.RegisterLawyerResponse
 import com.myhaki.myhaki.repository.LawyerRepository
 import kotlinx.coroutines.launch
 
