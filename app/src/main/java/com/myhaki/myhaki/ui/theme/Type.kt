@@ -11,12 +11,12 @@ import com.myhaki.myhaki.R
 val PoppinsFont = FontFamily(
     Font(R.font.poppinsregular, FontWeight.Normal),
     Font(R.font.poppinsbold, FontWeight.Bold),
-    Font(R.font.poppinsextraBold, FontWeight.ExtraBold)
+    Font(R.font.poppinsextrabold, FontWeight.ExtraBold)
 )
 val MyHakiTypography = Typography(
     bodyLarge = TextStyle(
         fontFamily = PoppinsFont,
-        fontSize = 16.sp,
+        fontSize = 18.sp,
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
     ),
@@ -37,6 +37,11 @@ val MyHakiTypography = Typography(
     labelSmall = TextStyle(
         fontFamily = PoppinsFont,
         fontSize = 12.sp,
+        fontWeight = FontWeight.Medium
+    ),
+    labelMedium = TextStyle(
+        fontFamily = PoppinsFont,
+        fontSize = 16.sp,
         fontWeight = FontWeight.Medium
     )
 )
