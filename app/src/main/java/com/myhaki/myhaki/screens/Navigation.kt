@@ -9,35 +9,28 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.myhaki.myhaki.viewmodel.ForgotPasswordViewModel
-import com.myhaki.myhaki.viewmodel.SignInViewModel
-import com.myhaki.myhaki.viewmodel.SignUpViewModel
+import androidx.navigation.navArgument
 
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
 
-    val signUpViewModel: SignUpViewModel = viewModel()
-    val signInViewModel: SignInViewModel = viewModel()
-    val forgotPwViewModel: ForgotPasswordViewModel = viewModel()
     NavHost(
         navController = navController,
         startDestination = "signup"
     ) {
         composable("signup") {
             SignUpScreen(
-                viewModel = signUpViewModel,
                 onSignUpSuccess = { navController.navigate("signIn") },
                 onSignInClick = { navController.navigate("signIn") }
             )
         }
         composable("signIn") {
             SignInScreen(
-                viewModel = signInViewModel,
                 onSignInSuccess = { navController.navigate("home") },
                 onSignUpClick = { navController.navigate("signup") },
                 onForgotPassword = { navController.navigate("forgotPassword") }
@@ -46,37 +39,41 @@ fun AppNavigation() {
         composable("home") {
             HomeScreen()
         }
-        // Forgot Password flow
-        composable("forgotPassword") {
+
+        composable(
+            route = "forgotPassword"
+        ) {
             ForgotPasswordScreen(
-                viewModel = forgotPwViewModel,
                 onSendOtp = { email ->
-                    forgotPwViewModel.sendOtp(email) {
-                        navController.navigate("verifyOtp")
-                    }
+                    navController.navigate("verifyOtp?email=${email}")
                 }
             )
         }
-        composable("verifyOtp") {
+        composable(
+            route = "verifyOtp?email={email}",
+            arguments = listOf(navArgument("email") { type = NavType.StringType; nullable = true })
+        ) { backStackEntry ->
+            val email = backStackEntry.arguments?.getString("email")
             VerifyOtpScreen(
-                viewModel = forgotPwViewModel,
-                onVerifyOtp = { otp ->
-                    forgotPwViewModel.verifyOtp(otp) {
-                        navController.navigate("resetPassword")
-                    }
-                }
+                onVerifyOtp = { navController.navigate("resetPassword?email=${email}") },
+                email = email
             )
         }
-        composable("resetPassword") {
+
+        composable(
+            route = "resetPassword?email={email}",
+            arguments = listOf(navArgument("email") { type = NavType.StringType; nullable = true })
+        ) { backStackEntry ->
+            val email= backStackEntry.arguments?.getString("email")
             ResetPasswordScreen(
-                viewModel = forgotPwViewModel,
-                onChangePassword = { newPw, confirmPw ->
-                    forgotPwViewModel.resetPassword(newPw, confirmPw) {
-                        navController.navigate("congratulations")
-                    }
-                }
+                onChangePassword = { newPassword, confirmPassword ->
+                    navController.navigate("congratulations")
+                },
+                email = email
             )
         }
+
+
         composable("congratulations") {
             AccountRecoveredScreen(
                 onSignIn = { navController.navigate("signIn") }
@@ -84,7 +81,6 @@ fun AppNavigation() {
         }
     }
 }
-
 
 @Composable
 fun HomeScreen() {

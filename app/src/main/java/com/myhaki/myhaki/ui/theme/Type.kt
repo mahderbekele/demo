@@ -16,7 +16,7 @@ val PoppinsFont = FontFamily(
 val MyHakiTypography = Typography(
     bodyLarge = TextStyle(
         fontFamily = PoppinsFont,
-        fontSize = 16.sp,
+        fontSize = 18.sp,
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
     ),
@@ -37,6 +37,11 @@ val MyHakiTypography = Typography(
     labelSmall = TextStyle(
         fontFamily = PoppinsFont,
         fontSize = 12.sp,
+        fontWeight = FontWeight.Medium
+    ),
+    labelMedium = TextStyle(
+        fontFamily = PoppinsFont,
+        fontSize = 16.sp,
         fontWeight = FontWeight.Medium
     )
 )

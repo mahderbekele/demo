@@ -6,14 +6,12 @@ import androidx.lifecycle.viewModelScope
 import com.myhaki.myhaki.repository.ForgotPasswordRepository
 import kotlinx.coroutines.launch
 
-open class ForgotPasswordViewModel : ViewModel() {
+class ForgotPasswordViewModel : ViewModel() {
     var isLoading = mutableStateOf(false)
     var errorMessage = mutableStateOf<String?>(null)
-    var email: String = ""
     private val repo = ForgotPasswordRepository()
 
     fun sendOtp(email: String, onSuccess: () -> Unit) {
-        this.email = email
         viewModelScope.launch {
             isLoading.value = true
             errorMessage.value = null
@@ -21,13 +19,13 @@ open class ForgotPasswordViewModel : ViewModel() {
             if (result.isSuccess) {
                 onSuccess()
             } else {
-                errorMessage.value = result.exceptionOrNull()?.message
+                errorMessage.value = parseErrorMessage(result.exceptionOrNull()?.message)
             }
             isLoading.value = false
         }
     }
 
-    fun verifyOtp(otp: String, onSuccess: () -> Unit) {
+    fun verifyOtp(email: String, otp: String, onSuccess: () -> Unit) {
         viewModelScope.launch {
             isLoading.value = true
             errorMessage.value = null
@@ -35,13 +33,13 @@ open class ForgotPasswordViewModel : ViewModel() {
             if (result.isSuccess) {
                 onSuccess()
             } else {
-                errorMessage.value = result.exceptionOrNull()?.message
+                errorMessage.value = parseErrorMessage(result.exceptionOrNull()?.message)
             }
             isLoading.value = false
         }
     }
 
-    fun resetPassword(newPassword: String, confirmPassword: String, onSuccess: () -> Unit) {
+    fun resetPassword(email: String, newPassword: String, confirmPassword: String, onSuccess: () -> Unit) {
         viewModelScope.launch {
             isLoading.value = true
             errorMessage.value = null
@@ -49,9 +47,26 @@ open class ForgotPasswordViewModel : ViewModel() {
             if (result.isSuccess) {
                 onSuccess()
             } else {
-                errorMessage.value = result.exceptionOrNull()?.message
+                errorMessage.value = parseErrorMessage(result.exceptionOrNull()?.message)
             }
             isLoading.value = false
+        }
+    }
+
+    private fun parseErrorMessage(error: String?): String {
+        if (error.isNullOrEmpty()) return "Something went wrong. Please try again."
+        return when {
+            error.contains("User with this email does not exist", ignoreCase = true) ||
+                    (error.contains("detail", ignoreCase = true) && error.contains("does not exist", ignoreCase = true)) ->
+                "No account found with this email."
+            error.contains("email", ignoreCase = true) ->
+                "Invalid or missing email address."
+            error.contains("timeout", ignoreCase = true) ||
+                    error.contains("network", ignoreCase = true) ||
+                    error.contains("failed", ignoreCase = true) ||
+                    error.contains("error", ignoreCase = true) ->
+                "Network error. Please check your connection."
+            else -> "Something went wrong. Please try again."
         }
     }
 }

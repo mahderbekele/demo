@@ -1,4 +1,3 @@
-// SignUpScreen.kt
 package com.myhaki.myhaki.screens
 
 import androidx.compose.foundation.Image
@@ -25,18 +24,22 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.myhaki.myhaki.model.RegisterLawyerRequest
 import com.myhaki.myhaki.ui.theme.MyHakiRed
 import com.myhaki.myhaki.ui.theme.MyHakiCream
 import com.myhaki.myhaki.ui.theme.MyHakiTypography
 import com.myhaki.myhaki.viewmodel.SignUpViewModel
 
+
+
+
 @Composable
 fun SignUpScreen(
-    viewModel: SignUpViewModel = androidx.lifecycle.viewmodel.compose.viewModel(),
     onSignUpSuccess: () -> Unit = {},
     onSignInClick: () -> Unit = {}
 ) {
+    val viewModel: SignUpViewModel = viewModel()
     var practiceNumber by remember { mutableStateOf("") }
     var firstName by remember { mutableStateOf("") }
     var lastName by remember { mutableStateOf("") }
@@ -61,7 +64,6 @@ fun SignUpScreen(
             .fillMaxSize()
             .background(MyHakiRed)
     ) {
-        // Header
         Column(
             Modifier
                 .fillMaxWidth()
@@ -70,7 +72,7 @@ fun SignUpScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(10.dp))
             Surface(
                 modifier = Modifier.size(104.dp),
                 shape = CircleShape,
@@ -92,7 +94,6 @@ fun SignUpScreen(
             )
         }
 
-        // White Card
         Box(
             Modifier
                 .fillMaxWidth()
@@ -101,29 +102,44 @@ fun SignUpScreen(
         ) {
             Column(
                 Modifier
-                    .padding(top = 20.dp)
+                    .padding(top = 2.dp)
                     .fillMaxWidth()
                     .fillMaxHeight()
                     .shadow(8.dp, RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp))
                     .clip(RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp))
                     .background(Color(0xFFFCF7F6))
-                    .padding(horizontal = 32.dp, vertical = 32.dp)
+                    .padding(horizontal = 32.dp, vertical = 20.dp)
             ) {
                 OutlinedTextField(
                     value = practiceNumber,
                     onValueChange = { practiceNumber = it },
-                    label = { Text("Practice Number") },
-                    placeholder = { Text("LSK/2025/008989") },
+                    label = {
+                        Text(
+                            "Practice Number",
+                            style = MyHakiTypography.labelMedium
+                        )
+                    },
+                    placeholder = {
+                        Text(
+                            "LSK/2025/008989",
+                            style = MyHakiTypography.labelMedium
+                        )
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
                 )
                 Spacer(Modifier.height(12.dp))
 
                 OutlinedTextField(
                     value = firstName,
                     onValueChange = { firstName = it },
-                    label = { Text("First Name") },
+                    label = {
+                        Text(
+                            "First Name",
+                            style = MyHakiTypography.labelMedium
+                        )
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -132,7 +148,12 @@ fun SignUpScreen(
                 OutlinedTextField(
                     value = lastName,
                     onValueChange = { lastName = it },
-                    label = { Text("Last Name") },
+                    label = {
+                        Text(
+                            "Last Name",
+                            style = MyHakiTypography.labelMedium
+                        )
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -141,7 +162,12 @@ fun SignUpScreen(
                 OutlinedTextField(
                     value = email,
                     onValueChange = { email = it },
-                    label = { Text("Email Address") },
+                    label = {
+                        Text(
+                            "Email Address",
+                            style = MyHakiTypography.labelMedium
+                        )
+                    },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -151,7 +177,12 @@ fun SignUpScreen(
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text("Create Password") },
+                    label = {
+                        Text(
+                            "Create Password",
+                            style = MyHakiTypography.labelMedium
+                        )
+                    },
                     singleLine = true,
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
@@ -169,7 +200,12 @@ fun SignUpScreen(
                 OutlinedTextField(
                     value = confirmPassword,
                     onValueChange = { confirmPassword = it },
-                    label = { Text("Confirm Password") },
+                    label = {
+                        Text(
+                            "Confirm Password",
+                            style = MyHakiTypography.labelMedium
+                        )
+                    },
                     singleLine = true,
                     visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
@@ -183,14 +219,14 @@ fun SignUpScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(Modifier.height(30.dp))
+                Spacer(Modifier.height(20.dp))
 
                 if (errorMessage != null) {
                     Text(
                         text = errorMessage!!,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(horizontal = 8.dp),
-                        style = MyHakiTypography.bodyLarge
+                        style = MyHakiTypography.labelMedium
                     )
                     Spacer(Modifier.height(8.dp))
                 }
@@ -221,8 +257,15 @@ fun SignUpScreen(
                         .clip(RoundedCornerShape(24.dp)),
                     colors = ButtonDefaults.buttonColors(containerColor = MyHakiCream)
                 ) {
-                    if (isLoading.value) CircularProgressIndicator(color = Color.White, modifier = Modifier.size(18.dp))
-                    else Text("Create account", color = Color.White)
+                    if (isLoading.value) {
+                        CircularProgressIndicator(color = Color.White, modifier = Modifier.size(18.dp))
+                    } else {
+                        Text(
+                            "Create account",
+                            color = Color.White,
+                            style = MyHakiTypography.bodyLarge
+                        )
+                    }
                 }
 
                 Spacer(Modifier.height(20.dp))
@@ -230,12 +273,16 @@ fun SignUpScreen(
                 Row(
                     Modifier.align(Alignment.CenterHorizontally)
                 ) {
-                    Text("Already have an account? ")
+                    Text(
+                        "Already have an account? ",
+                        style = MyHakiTypography.bodyLarge
+                    )
                     Text(
                         "Sign In",
                         color = MyHakiRed,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.clickable { onSignInClick() }
+                        modifier = Modifier.clickable { onSignInClick() },
+                        style = MyHakiTypography.bodyLarge
                     )
                 }
 
@@ -244,6 +291,8 @@ fun SignUpScreen(
         }
     }
 }
+
+
 private fun validateForm(
     practiceNumber: String,
     firstName: String,
@@ -267,7 +316,6 @@ private fun validateForm(
 @Composable
 fun PreviewSignUpScreen() {
     SignUpScreen(
-        viewModel = object : SignUpViewModel() {},
         onSignUpSuccess = {},
         onSignInClick = {}
     )

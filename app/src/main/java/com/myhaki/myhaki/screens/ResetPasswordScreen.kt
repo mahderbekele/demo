@@ -17,22 +17,27 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.myhaki.myhaki.R
 import com.myhaki.myhaki.ui.theme.MyHakiCream
+import com.myhaki.myhaki.ui.theme.MyHakiTypography
 import com.myhaki.myhaki.viewmodel.ForgotPasswordViewModel
 
 @Composable
 fun ResetPasswordScreen(
-    viewModel: ForgotPasswordViewModel,
-    onChangePassword: (String, String) -> Unit
+    onChangePassword: (String, String) -> Unit,
+    email: String?
+
 ) {
+    val viewModel: ForgotPasswordViewModel = viewModel(LocalViewModelStoreOwner.current!!)
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var confirmPasswordVisible by remember { mutableStateOf(false) }
-    val isLoading by viewModel.isLoading
+    val isLoading = viewModel.isLoading.value
     val error by viewModel.errorMessage
+
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -48,14 +53,26 @@ fun ResetPasswordScreen(
                 modifier = Modifier.size(200.dp)
             )
             Spacer(Modifier.height(16.dp))
-            Text("Reset Password", style = MaterialTheme.typography.headlineMedium, fontSize = 24.sp)
+            Text(
+                "Reset Password",
+                style = MyHakiTypography.titleLarge
+            )
             Spacer(Modifier.height(4.dp))
-            Text("Please enter your new password.", style = MaterialTheme.typography.bodyMedium, fontSize = 16.sp)
+            Text(
+                "Please enter your new password.",
+                style = MyHakiTypography.bodyLarge
+            )
+
             Spacer(Modifier.height(32.dp))
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("New Password") },
+                label = {
+                    Text(
+                        "New Password",
+                        style = MyHakiTypography.labelMedium
+                    )
+                },
                 singleLine = true,
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = {
@@ -72,7 +89,12 @@ fun ResetPasswordScreen(
             OutlinedTextField(
                 value = confirmPassword,
                 onValueChange = { confirmPassword = it },
-                label = { Text("Confirm Password") },
+                label = {
+                    Text(
+                        "Confirm Password",
+                        style = MyHakiTypography.labelMedium
+                    )
+                },
                 singleLine = true,
                 visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = {
@@ -87,11 +109,19 @@ fun ResetPasswordScreen(
             )
             if (error != null) {
                 Spacer(Modifier.height(14.dp))
-                Text(error!!, color = MaterialTheme.colorScheme.error)
+                Text(
+                    error!!,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MyHakiTypography.bodySmall
+                )
             }
             Spacer(Modifier.height(32.dp))
             Button(
-                onClick = { onChangePassword(password, confirmPassword) },
+                onClick = {
+                    viewModel.resetPassword(email ?: "", password, confirmPassword) {
+                        onChangePassword(password, confirmPassword)
+                    }
+                },
                 enabled = !isLoading,
                 modifier = Modifier
                     .width(250.dp)
@@ -100,11 +130,18 @@ fun ResetPasswordScreen(
                     .clip(RoundedCornerShape(24.dp)),
                 colors = ButtonDefaults.buttonColors(containerColor = MyHakiCream)
             ) {
-                if (isLoading) CircularProgressIndicator(Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary)
-                else Text("Change Password", color = Color.White)
+                if (isLoading) {
+                    CircularProgressIndicator(Modifier.size(18.dp), color = MyHakiCream)
+                } else {
+                    Text(
+                        "Change Password",
+                        color = Color.White,
+                        style = MyHakiTypography.bodyLarge
+                    )
+                }
             }
         }
-        FooterImage(
+        FooterOnboardingImage(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.BottomCenter)
@@ -113,11 +150,12 @@ fun ResetPasswordScreen(
     }
 }
 
+
 @Preview(showBackground = true)
 @Composable
 fun PreviewResetPasswordScreen() {
     ResetPasswordScreen(
-        viewModel = object : ForgotPasswordViewModel() {},
-        onChangePassword = { pw, cpw -> println("pw: $pw, cpw: $cpw") }
+        onChangePassword = { pw, cpw -> println("pw: $pw, cpw: $cpw") },
+        email = ""
     )
 }

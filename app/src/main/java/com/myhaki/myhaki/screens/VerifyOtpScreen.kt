@@ -12,19 +12,25 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.myhaki.myhaki.R
 import com.myhaki.myhaki.ui.theme.MyHakiCream
+import com.myhaki.myhaki.ui.theme.MyHakiTypography
 import com.myhaki.myhaki.viewmodel.ForgotPasswordViewModel
 
 @Composable
 fun VerifyOtpScreen(
-    viewModel: ForgotPasswordViewModel,
-    onVerifyOtp: (String) -> Unit
+    onVerifyOtp: () -> Unit,
+    email: String?
+
 ) {
+    val viewModel: ForgotPasswordViewModel = viewModel(LocalViewModelStoreOwner.current!!)
     var pinDigits by remember { mutableStateOf(List(4) { "" }) }
     val isLoading by viewModel.isLoading
     val error by viewModel.errorMessage
+
+
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -40,9 +46,15 @@ fun VerifyOtpScreen(
                 modifier = Modifier.size(200.dp)
             )
             Spacer(Modifier.height(16.dp))
-            Text("Verify your account", style = MaterialTheme.typography.headlineMedium, fontSize = 24.sp)
+
+            Text("Verify your account",
+                style = MyHakiTypography.titleLarge)
+
             Spacer(Modifier.height(4.dp))
-            Text("Please enter the 4 digit code sent to your email.", style = MaterialTheme.typography.bodyMedium, fontSize = 16.sp)
+
+            Text("Please enter the 4 digit code sent to your email.",
+                style = MyHakiTypography.bodyLarge)
+
             Spacer(Modifier.height(32.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                 pinDigits.forEachIndexed { idx, digit ->
@@ -60,11 +72,18 @@ fun VerifyOtpScreen(
             }
             if (error != null) {
                 Spacer(Modifier.height(14.dp))
-                Text(error!!, color = MaterialTheme.colorScheme.error)
+                Text(error!!,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MyHakiTypography.labelMedium)
             }
-            Spacer(Modifier.height(80.dp))
+            Spacer(Modifier.height(70.dp))
             Button(
-                onClick = { onVerifyOtp(pinDigits.joinToString("")) },
+                onClick = {
+                    val otp = pinDigits.joinToString("")
+                    viewModel.verifyOtp(email ?: "", otp) {
+                        onVerifyOtp()
+                    }
+                          },
                 enabled = !isLoading,
                 modifier = Modifier
                     .width(250.dp)
@@ -73,11 +92,15 @@ fun VerifyOtpScreen(
                     .clip(RoundedCornerShape(24.dp)),
                 colors = ButtonDefaults.buttonColors(containerColor = MyHakiCream)
             ) {
-                if (isLoading) CircularProgressIndicator(Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary)
-                else Text("Verify", color = Color.White)
+                if (isLoading) CircularProgressIndicator(Modifier
+                    .size(18.dp),
+                    color = MyHakiCream)
+                else Text("Verify",
+                    color = Color.White,
+                    style = MyHakiTypography.bodyLarge)
             }
         }
-        FooterImage(
+        FooterOnboardingImage(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.BottomCenter)
@@ -89,8 +112,8 @@ fun VerifyOtpScreen(
 @Composable
 fun PreviewVerifyOtpScreen() {
     VerifyOtpScreen(
-        viewModel = object : ForgotPasswordViewModel() {},
-        onVerifyOtp = {}
+        onVerifyOtp = {},
+        email = ""
 
     )
 }

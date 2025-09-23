@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.dp
 import com.myhaki.myhaki.R
 
 @Composable
-fun FooterImage(modifier: Modifier = Modifier) {
+fun FooterOnboardingImage(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier,
         contentAlignment = Alignment.BottomCenter
@@ -20,7 +20,7 @@ fun FooterImage(modifier: Modifier = Modifier) {
             contentDescription = "Footer",
             modifier = Modifier
                 .fillMaxWidth()
-                .height(180.dp) // Try 180.dp or bigger, tweak as needed!
+                .height(180.dp)
         )
     }
 }

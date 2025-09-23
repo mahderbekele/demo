@@ -25,7 +25,6 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.myhaki.myhaki.ui.theme.MyHakiRed
 import com.myhaki.myhaki.ui.theme.MyHakiCream
@@ -34,11 +33,11 @@ import com.myhaki.myhaki.viewmodel.SignInViewModel
 
 @Composable
 fun SignInScreen(
-    viewModel: SignInViewModel = viewModel(),
     onSignInSuccess: () -> Unit,
     onSignUpClick: () -> Unit,
     onForgotPassword: () -> Unit
 ) {
+    val viewModel: SignInViewModel = viewModel()
     val context = LocalContext.current
     var practiceNumber by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -132,8 +131,18 @@ fun SignInScreen(
                         practiceNumber = it
                         practiceNumberError = null
                     },
-                    label = { Text("Practice Number") },
-                    placeholder = { Text("LSK/2025/008989") },
+                    label = {
+                        Text(
+                            "Practice Number",
+                            style = MyHakiTypography.labelMedium
+                        )
+                    },
+                    placeholder = {
+                        Text(
+                            "LSK/2025/008989",
+                            style = MyHakiTypography.bodyLarge
+                        )
+                    },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                     modifier = Modifier.fillMaxWidth(),
@@ -143,7 +152,7 @@ fun SignInScreen(
                     Text(
                         text = practiceNumberError!!,
                         color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MyHakiTypography.bodySmall,
                         modifier = Modifier.padding(start = 8.dp, top = 2.dp)
                     )
                 }
@@ -155,7 +164,12 @@ fun SignInScreen(
                         password = it
                         passwordError = null
                     },
-                    label = { Text("Password") },
+                    label = {
+                        Text(
+                            "Password",
+                            style = MyHakiTypography.labelMedium
+                        )
+                    },
                     singleLine = true,
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
@@ -173,20 +187,20 @@ fun SignInScreen(
                     Text(
                         text = passwordError!!,
                         color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MyHakiTypography.bodySmall,
                         modifier = Modifier.padding(start = 8.dp, top = 2.dp)
                     )
                 }
                 Spacer(Modifier.height(20.dp))
 
-                    Text(
-                        "Forgot Password?",
-                        modifier = Modifier
-                            .align(Alignment.End)
-                            .clickable { onForgotPassword() },
-                        color = MyHakiRed,
-                        fontSize = 12.sp
-                    )
+                Text(
+                    "Forgot Password?",
+                    modifier = Modifier
+                        .align(Alignment.End)
+                        .clickable { onForgotPassword() },
+                    color = MyHakiRed,
+                    style = MyHakiTypography.labelMedium,
+                )
 
                 Spacer(Modifier.height(80.dp))
 
@@ -197,7 +211,7 @@ fun SignInScreen(
                         modifier = Modifier
                             .padding(horizontal = 8.dp)
                             .align(Alignment.CenterHorizontally),
-                        style = MaterialTheme.typography.bodySmall
+                        style = MyHakiTypography.bodySmall
                     )
                 }
 
@@ -218,7 +232,11 @@ fun SignInScreen(
                     if (isLoading.value) {
                         CircularProgressIndicator(color = Color.White, modifier = Modifier.size(18.dp))
                     } else {
-                        Text("Log In", color = Color.White)
+                        Text(
+                            "Log In",
+                            color = Color.White,
+                            style = MyHakiTypography.bodyLarge
+                        )
                     }
                 }
 
@@ -227,28 +245,28 @@ fun SignInScreen(
                 Row(
                     Modifier.align(Alignment.CenterHorizontally)
                 ) {
-                    Text("Do not have an account? ")
+                    Text(
+                        "Do not have an account? ",
+                        style = MyHakiTypography.bodyLarge
+                    )
                     Text(
                         "Sign Up",
                         color = MyHakiRed,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.clickable { onSignUpClick() }
+                        modifier = Modifier.clickable { onSignUpClick() },
+                        style = MyHakiTypography.bodyLarge
                     )
                 }
-
             }
         }
     }
 }
 
 
-
-
 @Preview(showBackground = true)
 @Composable
 fun PreviewSignInScreen() {
     SignInScreen(
-        viewModel = object : SignInViewModel() {},
         onSignInSuccess = {},
         onSignUpClick = {},
         onForgotPassword = {}

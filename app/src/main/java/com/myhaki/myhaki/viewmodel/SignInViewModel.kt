@@ -12,7 +12,7 @@ import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import androidx.core.content.edit
 
-open class SignInViewModel : ViewModel() {
+class SignInViewModel : ViewModel() {
     var isLoading = mutableStateOf(false)
     var errorMessage = mutableStateOf<String?>(null)
     var signInSuccess = mutableStateOf<LoginResponse?>(null)
@@ -41,17 +41,23 @@ open class SignInViewModel : ViewModel() {
     }
 
     private fun saveToken(context: Context, token: String) {
-        val masterKey = MasterKey.Builder(context.applicationContext)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
+        try {
+            val masterKey = MasterKey.Builder(context.applicationContext)
+                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+                .build()
 
-        val prefs = EncryptedSharedPreferences.create(
-            context.applicationContext,
-            "secure_prefs",
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-        )
-        prefs.edit { putString("auth_token", token) }
+            val prefs = EncryptedSharedPreferences.create(
+                context.applicationContext,
+                "secure_prefs",
+                masterKey,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+            )
+            prefs.edit { putString("auth_token", token) }
+        } catch (e: Exception) {
+
+            context.getSharedPreferences("secure_prefs", Context.MODE_PRIVATE).edit { clear() }
+            errorMessage.value = "Something went wrong. Please log in again."
+        }
     }
 }
