@@ -117,13 +117,13 @@ fun SignInScreen(
         ) {
             Column(
                 Modifier
-                    .padding(top = 80.dp)
+                    .padding(top = 40.dp)
                     .fillMaxWidth()
                     .fillMaxHeight()
                     .shadow(8.dp, RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp))
                     .clip(RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp))
                     .background(Color(0xFFFCF7F6))
-                    .padding(horizontal = 32.dp, vertical = 82.dp)
+                    .padding(horizontal = 32.dp, vertical = 50.dp)
             ) {
                 OutlinedTextField(
                     value = practiceNumber,
@@ -202,7 +202,7 @@ fun SignInScreen(
                     style = MyHakiTypography.labelMedium,
                 )
 
-                Spacer(Modifier.height(80.dp))
+                Spacer(Modifier.height(70.dp))
 
                 if (errorMessage != null) {
                     Text(
@@ -211,9 +211,10 @@ fun SignInScreen(
                         modifier = Modifier
                             .padding(horizontal = 8.dp)
                             .align(Alignment.CenterHorizontally),
-                        style = MyHakiTypography.bodySmall
+                        style = MyHakiTypography.bodyMedium
                     )
                 }
+                Spacer(Modifier.height(20.dp))
 
                 Button(
                     onClick = {

@@ -55,6 +55,7 @@ class SignInViewModel : ViewModel() {
             )
             prefs.edit { putString("auth_token", token) }
         } catch (e: Exception) {
+            e.printStackTrace()
 
             context.getSharedPreferences("secure_prefs", Context.MODE_PRIVATE).edit { clear() }
             errorMessage.value = "Something went wrong. Please log in again."

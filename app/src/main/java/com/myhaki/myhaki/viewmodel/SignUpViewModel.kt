@@ -41,7 +41,7 @@ class SignUpViewModel : ViewModel() {
             errorMessage.contains("practice_number") -> "Invalid practice number"
             errorMessage.contains("email") -> "Email already in use or invalid."
             errorMessage.contains("<!DOCTYPE html>") -> "Something went wrong, try again later."
-            else -> "$errorMessage"
+            else -> errorMessage
         }
     }
 }
